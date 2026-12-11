@@ -1,216 +1,169 @@
-# EXPERIMENT: INTERFACING A 16×2 LCD WITH ARDUINO USING AN I2C MODULE FOR SENSOR DATA DISPLAY
+# Experiment: Implementation of GPIO Interfacing with Raspberry Pi using Python – LED, Push Button, and Sensor
 
-## AIM
+## 1. AIM
 
-To interface a **16×2 LCD display with Arduino UNO using an I2C module** and display **temperature and humidity values obtained from a DHT11 sensor**.
+To implement and simulate **GPIO interfacing with Raspberry Pi using Python** by controlling an **LED**, reading the input from a **push button**, and interfacing a **sensor** using the **Wokwi online simulator**.
 
-## OBJECTIVES
+## 2. APPARATUS REQUIRED
 
-* To understand the operation of a 16×2 LCD.
-* To interface the LCD with Arduino using an I2C module.
-* To reduce the number of GPIO pins required for LCD communication.
-* To interface a DHT11 temperature and humidity sensor with Arduino.
-* To display the sensor readings on the LCD.
+| S.No. | Component        |    Quantity |
+| ----- | ---------------- | ----------: |
+| 1     | Raspberry Pi     |           1 |
+| 2     | LED              |           1 |
+| 3     | Push Button      |           1 |
+| 4     | Resistor – 220 Ω |           1 |
+| 5     | Sensor           |           1 |
+| 6     | Breadboard       |           1 |
+| 7     | Jumper Wires     | As required |
+| 8     | Computer/Laptop  |           1 |
 
-### Hardware
+### Software Required
 
-1. Arduino UNO
-2. 16×2 LCD Display
-3. I2C LCD Module (PCF8574 based)
-4. DHT11 Temperature and Humidity Sensor
-5. Breadboard
-6. Jumper wires
-7. USB cable
+* **Wokwi Online Simulator**
+* **Python 3**
+* **Raspberry Pi GPIO Python library**
 
-### Software
+> Since this practical is being simulated, **Wokwi** is considered the software/simulation platform.
 
-1. Arduino IDE
-2. Arduino C/C++ programming language
-3. LiquidCrystal_I2C library
-4. DHT sensor library
-5. Wokwi Simulator
+## 3. THEORY
 
-## COMPONENTS
+GPIO stands for **General Purpose Input/Output**. Raspberry Pi GPIO pins can be programmed as either **input** or **output**.
 
-### 1. Arduino UNO
+* **Output:** Used to control devices such as LEDs.
+* **Input:** Used to read devices such as push buttons and sensors.
+* A Python program is used to configure and control the GPIO pins.
 
+In this experiment:
 
-Arduino UNO is the microcontroller board used to read the DHT11 sensor data and send the data to the LCD.
+1. The **LED** is connected to a GPIO output pin.
+2. The **push button** is connected to a GPIO input pin.
+3. The **sensor** is connected to another GPIO input pin.
+4. Python is used to read the input and control the LED accordingly.
 
-### 2. 16×2 LCD
+## 4. GPIO PIN CONNECTIONS
 
-A 16×2 LCD can display **16 characters in each of 2 rows**. It is used to display the temperature and humidity values.
+| Component                  | Raspberry Pi GPIO   | Function |
+| -------------------------- | ------------------- | -------- |
+| LED Anode                  | GPIO 17             | Output   |
+| LED Cathode                | GND through 220 Ω   | Ground   |
+| Push Button                | GPIO 27             | Input    |
+| Push Button other terminal | GND                 | Ground   |
+| Sensor VCC                 | 5V/3.3V as required | Power    |
+| Sensor GND                 | GND                 | Ground   |
+| Sensor OUT                 | GPIO 22             | Input    |
 
-### 3. I2C Module
+**Note:** The exact sensor connections depend on the sensor model used in your Wokwi circuit.
 
-The I2C module is connected to the LCD and allows communication using only two signal lines:
-
-* SDA – Serial Data
-* SCL – Serial Clock
-For Arduino UNO:
-
-* SDA → A4
-* SCL → A5
-
-### 4. DHT11 Sensor
-
-The DHT11 sensor measures:
-
-* Temperature
-* Relative humidity
-
-The sensor provides the readings through its digital data pin.
-
-## CIRCUIT CONNECTIONS
-### LCD with I2C Module and Arduino UNO
-
-| I2C LCD Pin | Arduino UNO |
-| ----------- | ----------- |
-| VCC         | 5V          |
-| GND         | GND         |
-| SDA         | A4          |
-| SCL         | A5          |
-
-### DHT11 with Arduino UNO
-
-| DHT11 Pin | Arduino UNO |
-| --------- | ----------- |
-| VCC       | 5V          |
-| DATA      | D2          |
-| GND       | GND         |
-
-> In Wokwi, use the DHT11 component and connect its DATA pin to Arduino digital pin D2.
-
-## BLOCK DIAGRAM
-
-**DHT11 Sensor → Arduino UNO → I2C Module → 16×2 LCD**
-
-The DHT11 measures temperature and humidity. Arduino reads the sensor values and sends them to the LCD through the I2C interface.
-
-## I2C COMMUNICATION
-
-I2C is a serial communication protocol used to communicate between the Arduino and LCD.
-
-It mainly uses two communication lines:
-
-* **SDA** – carries data
-* **SCL** – carries clock signal
-
-The I2C module reduces the number of Arduino pins required for interfacing the LCD.
-## WORKING PRINCIPLE
-
-1. The DHT11 sensor measures temperature and humidity.
-2. Arduino reads the temperature and humidity values through the DHT11 data pin.
-3. Arduino processes the received sensor data.
-4. The processed values are sent to the LCD through the I2C interface.
-5. The temperature is displayed on the first line of the LCD.
-6. The humidity is displayed on the second line of the LCD.
-7. The readings are periodically updated.
-
-## ALGORITHM
-
-1. Start the program.
-2. Initialize the LCD using the I2C interface.
-3. Initialize the DHT11 sensor.
-4. Read the temperature from the DHT11 sensor.
-5. Read the humidity from the DHT11 sensor.
-6. Display the temperature on the first row of the LCD.
-7. Display the humidity on the second row of the LCD.
-8. Wait for a short time.
-9. Repeat the process continuously.
-10. Stop.
-
-## ARDUINO PROGRAM
-
-```cpp
-#include <Wire.h>
-#include <LiquidCrystal_I2C.h>
-#include <DHT.h>
-
-#define DHTPIN 2
-#define DHTTYPE DHT11
-LiquidCrystal_I2C lcd(0x27, 16, 2);
-DHT dht(DHTPIN, DHTTYPE);
-
-void setup()
-{
-  lcd.init();
-  lcd.backlight();
-
-  dht.begin();
-
-  lcd.setCursor(0, 0);
-  lcd.print("Sensor Monitor");
-  delay(2000);
-  lcd.clear();
-}
-
-void loop()
-{
-  float temperature = dht.readTemperature();
-  float humidity = dht.readHumidity();
-
-  if (isnan(temperature) || isnan(humidity))
-  {
-    lcd.clear();
-    lcd.setCursor(0, 0);
-    lcd.print("Sensor Error");
-    delay(2000);
-    return;
-  }
-
-  lcd.clear();
-
-  lcd.setCursor(0, 0);
-  lcd.print("Temp: ");
-  lcd.print(temperature);
- lcd.print((char)223);
-  lcd.print("C");
-
-  lcd.setCursor(0, 1);
-  lcd.print("Humidity: ");
-  lcd.print(humidity);
-  lcd.print("%");
-
-  delay(2000);
-}
-```
-## OBSERVATION
-
-| S.No | Temperature (°C) | Humidity (%) |
-| ---: | ---------------: | -----------: |
-|    1 |               25 |           60 |
-|    2 |               26 |           62 |
-|    3 |               27 |           64 |
-
-The observed values may vary depending on the DHT11 sensor readings or Wokwi simulation values.
-
-<img width="516" height="387" alt="images" src="https://github.com/user-attachments/assets/5e280bf9-7ae5-4da1-aa09-8c85631263d7" />
-
-## EXPECTED OUTPUT
-
-The LCD displays the sensor readings approximately as:
+## 5. BLOCK DIAGRAM
 
 ```text
-Temp: 28.0°C
-Humidity: 56.0%
+              ┌──────────────────────┐
+              │     Raspberry Pi     │
+              │                      │
+              │   GPIO 17 ───────────┼────> LED
+              │                      │
+              │   GPIO 27 <──────────┼──── Push Button
+              │                      │
+              │   GPIO 22 <──────────┼──── Sensor
+              │                      │
+              └──────────────────────┘
+                         │
+                         ▼
+                       GND
 ```
 
-The values are continuously updated according to the DHT11 sensor.
+<img width="1200" height="630" alt="1772130665569" src="https://github.com/user-attachments/assets/a7c38f56-e7d5-459e-8b07-e117ae760f29" />
 
-## PROCEDURE
+## 6. ALGORITHM
 
-1. Open Arduino IDE or Wokwi.
-2. Create a new Arduino UNO project.
-3. Add Arduino UNO, DHT11 sensor and 16×2 LCD with I2C module.
-4. Connect the DHT11 DATA pin to D2.
-5. Connect the I2C LCD SDA pin to A4.
-6. Connect the I2C LCD SCL pin to A5.
-7. Connect VCC and GND properly.
-8. Install/include the required `DHT` and `LiquidCrystal_I2C` libraries.
-9. Upload/run the program.
-10. Observe the temperature and humidity values on the LCD.
+1. Start the program.
+2. Import the required GPIO and time libraries.
+3. Set the GPIO numbering mode.
+4. Configure the LED pin as an **output**.
+5. Configure the push button pin as an **input**.
+6. Configure the sensor pin as an **input**.
+7. Continuously read the push button and sensor.
+8. If the required input condition is detected, turn ON the LED.
+9. Otherwise, turn OFF the LED.
+10. Repeat the process continuously.
+11. Stop the program and clean up the GPIO pins.
 
-## RESULT
+## 7. PYTHON PROGRAM
 
-Thus, the **16×2 LCD was successfully interfaced with Arduino UNO using an I2C module**, and the **temperature and humidity values obtained from the DHT11 sensor were successfully displayed on the LCD**. The experiment demonstrates the use of **I2C communication for efficient sensor-data display** in embedded and IoT applications.
+```python
+import RPi.GPIO as GPIO
+import time
+
+# GPIO pin numbers
+LED = 17
+BUTTON = 27
+SENSOR = 22
+
+# GPIO setup
+GPIO.setmode(GPIO.BCM)
+
+GPIO.setup(LED, GPIO.OUT)
+GPIO.setup(BUTTON, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+GPIO.setup(SENSOR, GPIO.IN)
+
+try:
+    while True:
+
+        button_state = GPIO.input(BUTTON)
+        sensor_state = GPIO.input(SENSOR)
+
+        # Turn ON LED when button is pressed
+        # or sensor detects an input
+        if button_state == GPIO.LOW or sensor_state == GPIO.HIGH:
+            GPIO.output(LED, GPIO.HIGH)
+            print("LED ON")
+        else:
+            GPIO.output(LED, GPIO.LOW)
+            print("LED OFF")
+
+        time.sleep(0.2)
+
+except KeyboardInterrupt:
+    print("Program stopped")
+
+finally:
+    GPIO.cleanup()
+```
+
+### Important
+
+If your **Wokwi sensor is a specific sensor** such as **PIR, ultrasonic, LDR, DHT11, etc.**, the Python code and connections should be changed accordingly. So I would prefer to see your PDF before you submit this.
+
+## 8. PROCEDURE
+
+1. Open the **Wokwi** simulator.
+2. Create a Raspberry Pi-based project.
+3. Add the required LED, resistor, push button, sensor and connecting wires.
+4. Connect the LED to **GPIO 17** through a 220 Ω resistor.
+5. Connect the push button to **GPIO 27**.
+6. Connect the sensor output to **GPIO 22**.
+7. Connect the required VCC and GND connections.
+8. Enter the Python program.
+9. Run the simulation.
+10. Press the push button and observe the LED.
+11. Activate the sensor and observe the LED response.
+12. Verify that the LED turns ON when the programmed input condition occurs.
+
+## 9. EXPECTED OUTPUT
+
+```text
+LED OFF
+LED OFF
+LED ON
+LED ON
+LED OFF
+```
+
+When the **push button is pressed** or the **sensor detects the required condition**, the LED glows.
+
+When neither input condition is active, the LED remains OFF.
+
+## 10. RESULT
+
+The **GPIO interfacing of LED, push button, and sensor with Raspberry Pi using Python** was successfully implemented and simulated using the **Wokwi simulator**.
+

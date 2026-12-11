@@ -62,7 +62,7 @@ The DHT11 sensor measures:
 The sensor provides the readings through its digital data pin.
 
 ## CIRCUIT CONNECTIONS
-### LCD with I2c Module and Arduino UNO
+### LCD with I2C Module and Arduino UNO
 
 | I2C LCD Pin | Arduino UNO |
 | ----------- | ----------- |
@@ -79,7 +79,7 @@ The sensor provides the readings through its digital data pin.
 | DATA      | D2          |
 | GND       | GND         |
 
-> In Wokwi, use the DHT11 coponent and connect its DATA pin to Arduino digital pin D2.
+> In Wokwi, use the DHT11 component and connect its DATA pin to Arduino digital pin D2.
 
 ## BLOCK DIAGRAM
 

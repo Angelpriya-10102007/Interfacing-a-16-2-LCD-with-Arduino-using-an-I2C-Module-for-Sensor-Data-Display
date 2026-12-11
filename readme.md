@@ -186,6 +186,7 @@ void loop()
 The observed values may vary depending on the DHT11 sensor readings or Wokwi simulation values.
 
 <img width="516" height="387" alt="images" src="https://github.com/user-attachments/assets/5e280bf9-7ae5-4da1-aa09-8c85631263d7" />
+
 ## EXPECTED OUTPUT
 
 The LCD displays the sensor readings approximately as:

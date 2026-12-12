@@ -135,11 +135,8 @@ void loop()
 ```
 
 ## OUTPUT
-
 <img width="715" height="869" alt="image" src="https://github.com/user-attachments/assets/b8c1ab7c-9a86-44c5-bc67-791e5944af38" />
-
 <img width="715" height="865" alt="image" src="https://github.com/user-attachments/assets/09a4fb80-c581-457d-91ce-69aec9d0a0c2" />
-
 
 ## RESULT
 

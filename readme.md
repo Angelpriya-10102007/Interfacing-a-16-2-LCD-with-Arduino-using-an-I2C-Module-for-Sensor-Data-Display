@@ -9,7 +9,7 @@ To interface a **16×2 LCD display with Arduino UNO using an I2C module** and di
 * To understand the operation of a 16×2 LCD.
 * To interface the LCD with Arduino using an I2C module.
 * To reduce the number of GPIO pins required for LCD communication.
-### Hardware
+### HARDWARE
 
 1. Arduino UNO
 2. 16×2 LCD Display
@@ -18,7 +18,7 @@ To interface a **16×2 LCD display with Arduino UNO using an I2C module** and di
 5. USB cable
 6. Computer/Laptop
 
-### Software
+### SOFTWARE
 
 1. Arduino IDE
 2. Arduino C/C++ programming language

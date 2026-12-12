@@ -2,40 +2,35 @@
 
 ## AIM
 
-To interface a **16×2 LCD display with Arduino UNO using an I2C module** and display **temperature and humidity values obtained from a DHT11 sensor**.
+To interface a **16×2 LCD display with Arduino UNO using an I2C module** and display **a name on the LCD screeen**.
 
 ## OBJECTIVES
 
 * To understand the operation of a 16×2 LCD.
 * To interface the LCD with Arduino using an I2C module.
 * To reduce the number of GPIO pins required for LCD communication.
-* To interface a DHT11 temperature and humidity sensor with Arduino.
-* To display the sensor readings on the LCD.
-
 ### Hardware
 
 1. Arduino UNO
 2. 16×2 LCD Display
 3. I2C LCD Module (PCF8574 based)
-4. DHT11 Temperature and Humidity Sensor
-5. Breadboard
-6. Jumper wires
-7. USB cable
+4. Jumper wires
+5. USB cable
+6. Computer/Laptop
 
 ### Software
 
 1. Arduino IDE
 2. Arduino C/C++ programming language
 3. LiquidCrystal_I2C library
-4. DHT sensor library
-5. Wokwi Simulator
+5. USB driver for Arduino board
 
 ## COMPONENTS
 
 ### 1. Arduino UNO
 
 
-Arduino UNO is the microcontroller board used to read the DHT11 sensor data and send the data to the LCD.
+Arduino UNO is the microcontroller board used to read the data and send the data to the LCD.
 
 ### 2. 16×2 LCD
 
@@ -52,15 +47,6 @@ For Arduino UNO:
 * SDA → A4
 * SCL → A5
 
-### 4. DHT11 Sensor
-
-The DHT11 sensor measures:
-
-* Temperature
-* Relative humidity
-
-The sensor provides the readings through its digital data pin.
-
 ## CIRCUIT CONNECTIONS
 ### LCD with I2C Module and Arduino UNO
 
@@ -71,21 +57,12 @@ The sensor provides the readings through its digital data pin.
 | SDA         | A4          |
 | SCL         | A5          |
 
-### DHT11 with Arduino UNO
-
-| DHT11 Pin | Arduino UNO |
-| --------- | ----------- |
-| VCC       | 5V          |
-| DATA      | D2          |
-| GND       | GND         |
 
 > In Wokwi, use the DHT11 component and connect its DATA pin to Arduino digital pin D2.
 
 ## BLOCK DIAGRAM
 
-**DHT11 Sensor → Arduino UNO → I2C Module → 16×2 LCD**
-
-The DHT11 measures temperature and humidity. Arduino reads the sensor values and sends them to the LCD through the I2C interface.
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/3bdf8a87-b7f9-43c9-94bd-012848991cae" />
 
 ## I2C COMMUNICATION
 
@@ -99,118 +76,71 @@ It mainly uses two communication lines:
 The I2C module reduces the number of Arduino pins required for interfacing the LCD.
 ## WORKING PRINCIPLE
 
-1. The DHT11 sensor measures temperature and humidity.
-2. Arduino reads the temperature and humidity values through the DHT11 data pin.
-3. Arduino processes the received sensor data.
-4. The processed values are sent to the LCD through the I2C interface.
-5. The temperature is displayed on the first line of the LCD.
-6. The humidity is displayed on the second line of the LCD.
-7. The readings are periodically updated.
+The 16×2 LCD is interfaced with the Arduino UNO using an I2C communication module. The I2C module uses only two communication lines: SDA (Serial Data) and SCL (Serial Clock).
+
+1. First, the Arduino UNO is connected to the computer through a USB cable to receive power and upload the program.
+2. The Arduino sends the programmed name (ANGEL PRIYA) to the I2C module.
+3. The I2C module receives the data through the SDA line and synchronizes communication using the SCL line.
+4. The I2C module converts the received data into signals required by the LCD.
+5. The 16×2 LCD displays the received name on its screen.
+6. The LCD backlight helps to view the displayed name clearly.
 
 ## ALGORITHM
 
 1. Start the program.
-2. Initialize the LCD using the I2C interface.
-3. Initialize the DHT11 sensor.
-4. Read the temperature from the DHT11 sensor.
-5. Read the humidity from the DHT11 sensor.
-6. Display the temperature on the first row of the LCD.
-7. Display the humidity on the second row of the LCD.
-8. Wait for a short time.
-9. Repeat the process continuously.
-10. Stop.
+2. Connect the 16×2 LCD to the Arduino UNO using the I2C module.
+3. Include the Wire.h and LiquidCrystal_I2C.h libraries.
+4. Initialize the LCD with I2C address 0x27 and size 16×2.
+5. Set the LCD cursor position to the required location.
+6. Turn ON the LCD backlight.
+7. Send the name ASHA to the LCD using the lcd.print() function.
+8. Display the name on the LCD screen.
+9. Stop the program.
 
 ## PROCEDURE
 
-1. Open Arduino IDE or Wokwi.
-2. Create a new Arduino UNO project.
-3. Add Arduino UNO, DHT11 sensor and 16×2 LCD with I2C module.
-4. Connect the DHT11 DATA pin to D2.
-5. Connect the I2C LCD SDA pin to A4.
-6. Connect the I2C LCD SCL pin to A5.
-7. Connect VCC and GND properly.
-8. Install/include the required `DHT` and `LiquidCrystal_I2C` libraries.
-9. Upload/run the program.
-10. Observe the temperature and humidity values on the LCD.
+1. Connect the I2C LCD module to the Arduino UNO.
+2. Connect VCC to 5V and GND to GND.
+3. Connect SDA and SCL to the corresponding Arduino pins.
+4. Open Arduino IDE.
+5. Install the LiquidCrystal_I2C library.
+6. Enter the above program.
+7. Select the correct board and COM port.
+8. Upload the program to the Arduino.
+9. Observe the LCD display.
 
 ## ARDUINO PROGRAM
 
 ```cpp
+
 #include <Wire.h>
 #include <LiquidCrystal_I2C.h>
-#include <DHT.h>
 
-#define DHTPIN 2
-#define DHTTYPE DHT11
+// Initialize LCD with I2C address 0x27
 LiquidCrystal_I2C lcd(0x27, 16, 2);
-DHT dht(DHTPIN, DHTTYPE);
 
 void setup()
 {
   lcd.init();
   lcd.backlight();
 
-  dht.begin();
-
-  lcd.setCursor(0, 0);
-  lcd.print("Sensor Monitor");
-  delay(2000);
-  lcd.clear();
+  lcd.setCursor(2, 0);
+  lcd.print("ASHA");
 }
 
 void loop()
 {
-  float temperature = dht.readTemperature();
-  float humidity = dht.readHumidity();
-
-  if (isnan(temperature) || isnan(humidity))
-  {
-    lcd.clear();
-    lcd.setCursor(0, 0);
-    lcd.print("Sensor Error");
-    delay(2000);
-    return;
-  }
-
-  lcd.clear();
-
-  lcd.setCursor(0, 0);
-  lcd.print("Temp: ");
-  lcd.print(temperature);
- lcd.print((char)223);
-  lcd.print("C");
-
-  lcd.setCursor(0, 1);
-  lcd.print("Humidity: ");
-  lcd.print(humidity);
-  lcd.print("%");
-
-  delay(2000);
 }
-```
-## OBSERVATION
 
-| S.No | Temperature (°C) | Humidity (%) |
-| ---: | ---------------: | -----------: |
-|    1 |               25 |           60 |
-|    2 |               26 |           62 |
-|    3 |               27 |           64 |
-
-The observed values may vary depending on the DHT11 sensor readings or Wokwi simulation values.
-
-<img width="516" height="387" alt="images" src="https://github.com/user-attachments/assets/5e280bf9-7ae5-4da1-aa09-8c85631263d7" />
-## EXPECTED OUTPUT
-
-The LCD displays the sensor readings approximately as:
-
-```text
-Temp: 28.0°C
-Humidity: 56.0%
 ```
 
-The values are continuously updated according to the DHT11 sensor.
+## OUTPUT
+
+<img width="715" height="869" alt="image" src="https://github.com/user-attachments/assets/b8c1ab7c-9a86-44c5-bc67-791e5944af38" />
+
+<img width="715" height="865" alt="image" src="https://github.com/user-attachments/assets/09a4fb80-c581-457d-91ce-69aec9d0a0c2" />
 
 
 ## RESULT
 
-Thus, the **16×2 LCD was successfully interfaced with Arduino UNO using an I2C module**, and the **temperature and humidity values obtained from the DHT11 sensor were successfully displayed on the LCD**. The experiment demonstrates the use of **I2C communication for efficient sensor-data display** in embedded and IoT applications.
+Thus, the 16×2 LCD display was successfully interfaced with the Arduino UNO using the I2C communication module. The Arduino was programmed using the Arduino IDE to display the name ASHA on the LCD screen. The I2C module helped in transferring data between the Arduino and the LCD using SDA and SCL communication pins. The LCD displayed the programmed name clearly with the help of its backlight. Hence, the experiment demonstrates the interfacing of an LCD with Arduino UNO and the successful display of text using I2C communication.
